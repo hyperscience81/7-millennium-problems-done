@@ -1,3 +1,56 @@
+# TOROIDAL_PIPELINE_6D — Unified V1 + V2 Super-Release
+
+**Principal & Anchor:** Joseph Daniel Alley — Scioto Township / Pike County, OH 45661  
+**Entry ID:** `RIEMANN-SU2-TOROIDAL-20260723-20260811`  
+**Platform:** Samsung Galaxy S20 | Pydroid 3 (Python 3)  
+**Licenses:** CERN-OHL-S-2.0 | CC-BY-SA-4.0 | Apache-2.0  
+**Verified Root State Hash:** `c7889af99c06192424af4491e4140e93d495e9b6e7d0e0e63b309a95569c6fba`  
+**Unified Super-Bundle SHA-256 (49 Combined Artifacts):** `a2612f5595d98a78fe4cbe9c52ff760b456467a27a6f9d8f5a31e8517d77402e`  
+
+---
+
+## Release Archives & Verified Checksums
+
+| Archive / Release Tier | Artifacts | Verified SHA-256 Digest |
+|---|---|---|
+| **`TOROIDAL_PIPELINE_6D_V1_V2_SUPER_BUNDLE.zip`** (Master Super-Release) | **49** (`38` V1 + `11` V2) | `a2612f5595d98a78fe4cbe9c52ff760b456467a27a6f9d8f5a31e8517d77402e` |
+| **`TOROIDAL_PIPELINE_6D_COMPLETE_BUNDLE.zip`** (V1 Stages 01–16) | **38** | `97355e8d680cb5f443ad625c35cbf6d0229374e0776fbeb63cf42cd66633846d` |
+| **`TOROIDAL_PIPELINE_6D_V2_BUNDLE.zip`** (V2 Stages 01–07) | **11** | `dfec794e36eda4c0a25cb4a3042bd91cd07c6085265c686fc58e0fdcbf249624` |
+
+---
+
+## V1 Architecture — 16-Stage Multiphysics, Manifold & Hardware Release (`38` Artifacts)
+
+- **6D Toroidal Manifold & Node Verification (`Stages 01–03`):** Dynamic asymmetric toroidal geometry (`R_major = 4.0`, `r_def = 1.2`, `t_time = 1.5`), 300 DPI surface rendering, Wavefront `.OBJ` mesh, interactive HTML viewer, `12%` operating margin, `[0.0625, 0.25]` in trim bounds, `5.0 s` watchdog, and `reg 0x0022 == 0` safe harvest state.
+- **Flux-Conserving Thermal Solver & Nonlinear Optical Lattice (`Stages 02 & 14`):** 12-layer radial thermal gradient (`4.200 K` to `293.150 K`) coupled to a 16-site focusing nonlinear lattice (`g_base = -16.0`, `800` steps, `REAL_SPACE_SOLITON_LOCALIZED` regime).
+- **Microfluidic Liquid Neon Navier-Stokes & B2u/B3u Triplet Pairing (`Stages 04 & 07`):** `20x20` capillary array (`rho = 1207.0 kg/m^3`, `mu = 1.2e-4 Pa*s`, `u_max = 0.001000 m/s`), spectroscopic point-contact boundary matrix (`Delta_0 = 2.563200e-22 J`), and 12-loop logarithmic thermal mesh (`0.0005 K` to `293.15 K`).
+- **Riemann Zeta Critical-Line Harmonics & SU(2) Poynting Flux (`Stage 08`):** Non-trivial zeta zero spectral modes on `sigma = 0.5` across `4*pi` SU(2) double-cover multi-toroidal shells with `0.0` flux variance across all `128` toroidal slices.
+- **Unified 18-Link All-Systems Concurrent Verification (`Stage 11`):** Simultaneous lock (`ZERO_LAG (GRN) | TRUE_SIMULTANEOUS_EQUILIBRIUM | STABLE_CONCURRENT_LOCK`) across Plasma Rocket cryo/HV loops (`77.36 K`, `700.80 V`), Scioto Township / Pike County structural/EDL/HVAC/Hydro infrastructure (`30.0 in` footing, `10.0 kWh` slab, `135.0 GPM`, `74.1%` Air Genie dP reduction), Compactors & Diodes (`500.0 lbs` within `0.5x` cap, `0.125 in` trim, `0.95 V` hemp-CNT CDI), Vehicles/Work Planes/Subs/Drones (`80.0 kWh` V2H, `0.125 in` trim, `48.0 V` sub bus, `2.0 lbs` micro-FC stack), and EVA-01 Astronaut Suit (`52.89 kg`, `160.0 Nm` `0.5x` torque ceiling).
+- **Hardware HIL Pinout, Conductor BOM & Assembly Checklist (`Stages 15–16`):** `8/8` FPGA/MCU channels (`0x0010`–`0x0022`) verified at `18.0 Hz` with `<2 us` e-fuse trip isolation, `6 AWG` / `8 AWG` conductor sizing, and Scioto Township physical assembly sequence.
+
+---
+
+## V2 Architecture — 61-Module Golden Blueprint & EDL Coupling (`11` Artifacts)
+
+- **Hexagonal Spatial Lattice (`Stages 01–03`):** `61` active modules arranged on a `1.0301 ft` center-to-center pitch (`7.136742 ft` outer ring radius inside the `24.0 ft` invariant floor and `44.0 ft` invariant envelope, `0.08090170 ft^-1` mass gap constant).
+- **Power Routing & Commutation Matrix (`Stages 04–05`):** `14,269.82 W` total delivered power across `19` inner `400V` shunt modules (`85.653164%` eff, `143.47 ns` gate delay) and `42` outer `800V` envelope modules (`97.155192%` eff, `28.45 ns` gate delay), with `980.18 W` safely routed through the `Au/Ag/Cu` triple-wire bleed path (`6.3426` continuity divergence limit).
+- **3D `.OBJ` Geometry & EDL Charge Coupling (`Stages 06–07`):** `hex_61_lattice_3d.obj` (`61` vertices) coupled to the `10.0 kWh` (`36.0 MJ`) EDL slab (`2,522.81 s` / `42.05 min` full charge time at `20.3622 A` on the `700.80 V` HV bus).
+
+---
+
+## Quick Verification
+
+```bash
+# Verify V1 (38 artifacts)
+cd TOROIDAL_PIPELINE_6D && python3 verify_chain.py && python3 test_pipeline_6d.py
+
+# Verify V2 (11 artifacts)
+cd ../TOROIDAL_PIPELINE_6D_V2 && python3 verify_v2.py
+```
+from pathlib import Path
+dl = Path("/storage/emulated/0/Download")
+(dl / "MASTER_README.md").write_text((dl / "TOROIDAL_PIPELINE_6D_V2/README.md").read_text(encoding="utf-8"), encoding="utf-8")
+print("SAVED_TO_DOWNLOAD:", dl / "MASTER_README.md")
 # TOROIDAL_PIPELINE_6D — Unified Multiphysics, Manifold & 6D Systems Release
 
 **Principal & Anchor:** Joseph Daniel Alley — Pike County, OH 45661  
